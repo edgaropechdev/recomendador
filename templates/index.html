@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>🎬 Recomendador de Películas</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h1 { color: #333; }
+form { margin-bottom: 20px; }
+input[type="text"] {
+    width: 300px; padding: 5px;
+}
+ul { list-style-type: none; padding: 0; }
+li { margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h1>🎬 Sistema de Recomendación de Películas</h1>
+
+<form method="post">
+  <label>Escribe una película:</label><br>
+  <input list="peliculas" name="pelicula" required value="{{ pelicula_objetivo|default('') }}">
+  <datalist id="peliculas">
+    {% for peli in peliculas %}
+      <option value="{{ peli }}">
+    {% endfor %}
+  </datalist>
+  <button type="submit">Recomendar</button>
+</form>
+
+{% if recomendadas %}
+  <h2>Recomendaciones para "{{ pelicula_objetivo }}":</h2>
+  <ul>
+  {% for peli, score in recomendadas.items() %}
+    <li>{{ peli }} — Similitud: {{ score }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+</body>
+</html>
